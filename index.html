@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f6f3; --fg: #1f1f1f; --muted: #6b6b6b; --accent: #7c3aed; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1b1d; --fg: #ececec; --muted: #a0a0a0; --accent: #a78bfa; } }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, sans-serif; }
+  main { padding: 24px 16px; max-width: 420px; text-align: center; }
+  .note { font-weight: 600; word-break: break-word; margin: 0 0 24px; }
+  a.button { display: block; padding: 16px 20px; border-radius: 14px; background: var(--accent);
+             color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; }
+  p.help { color: var(--muted); font-size: 14px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="note" id="note">Opening your note in Obsidian.</p>
+  <a class="button" id="open" href="#">Tap to open in Obsidian</a>
+  <p class="help" id="help">If Obsidian does not open, check that the Obsidian app is installed and the vault is named kirkby-vault.</p>
+</main>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var file = params.get("file") || "";
+    var vault = params.get("vault") || "kirkby-vault";
+    var note = document.getElementById("note");
+    var button = document.getElementById("open");
+
+    if (!file) {
+      note.textContent = "No note was named in this link.";
+      button.style.display = "none";
+      return;
+    }
+
+    // Build the Obsidian link here, so the page can only ever open Obsidian.
+    var target = "obsidian://open?vault=" + encodeURIComponent(vault) +
+                 "&file=" + encodeURIComponent(file.replace(/\.md$/i, ""));
+
+    var name = file.split("/").pop().replace(/\.md$/i, "");
+    note.textContent = name;
+    button.href = target;
+
+    // Try to open Obsidian right away. Android may require the button tap instead.
+    window.location.href = target;
+  })();
+</script>
+</body>
+</html>
